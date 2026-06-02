@@ -1,0 +1,671 @@
+[
+    {
+        "id": "f1",
+        "type": "tab",
+        "label": "Fault Detection System"
+    },
+    {
+        "id": "aedes",
+        "type": "aedes broker",
+        "z": "f1",
+        "name": "MQTT Broker",
+        "mqtt_port": "1883",
+        "x": 130,
+        "y": 60,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "mqtt_cfg",
+        "type": "mqtt-broker",
+        "name": "Local MQTT",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": ""
+    },
+    {
+        "id": "ui_base_node",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#0a0b10",
+                    "edited": true
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#0a0b10",
+                    "edited": true
+                },
+                "group-textColor": {
+                    "value": "#0eb8c0",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#0a0b10",
+                    "edited": true
+                },
+                "group-backgroundColor": {
+                    "value": "#0a0b10",
+                    "edited": true
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#0a0b10",
+                    "edited": true
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "dark"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "true",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "ui_tab1",
+        "type": "ui_tab",
+        "name": "Fault Dashboard",
+        "icon": "dashboard"
+    },
+    {
+        "id": "ui_group_header",
+        "type": "ui_group",
+        "name": "Header",
+        "tab": "ui_tab1",
+        "order": 0,
+        "disp": false,
+        "width": "24"
+    },
+    {
+        "id": "ui_group_bearings",
+        "type": "ui_group",
+        "name": "Bearing Sensors",
+        "tab": "ui_tab1",
+        "order": 1,
+        "disp": false,
+        "width": "24"
+    },
+    {
+        "id": "ui_group_stators",
+        "type": "ui_group",
+        "name": "Stator Sensors",
+        "tab": "ui_tab1",
+        "order": 2,
+        "disp": false,
+        "width": "24"
+    },
+    {
+        "id": "ui_tpl_header",
+        "type": "ui_template",
+        "z": "f1",
+        "group": "ui_group_header",
+        "name": "Dashboard Header & Global CSS",
+        "order": 1,
+        "width": "24",
+        "height": "4",
+        "format": "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');html,body,.nr-dashboard-tab,.nr-dashboard-tabcontent,md-content,md-content.md-default-theme{background:#0a0b10 !important;font-family:'Inter',sans-serif !important}md-toolbar,.nr-dashboard-toolbar,.md-toolbar-tools,md-toolbar.md-default-theme{display:none !important;height:0 !important;min-height:0 !important}md-card,md-card.md-default-theme{background:linear-gradient(145deg,rgba(20,22,30,0.9),rgba(14,15,20,0.95)) !important;border:1px solid rgba(255,255,255,0.05) !important;border-radius:20px !important;box-shadow:0 4px 20px rgba(0,0,0,0.3) !important;overflow:hidden !important;position:relative !important}md-card::before{content:'' !important;position:absolute !important;top:0 !important;left:0 !important;right:0 !important;height:3px !important;background:linear-gradient(90deg,transparent,#333,transparent) !important;border-radius:20px 20px 0 0 !important}.nr-dashboard-group,.nr-dashboard-groupdiv{background:transparent !important;border:none !important;box-shadow:none !important}.nr-dashboard-cardpanel{background:#0a0b10 !important}md-card md-card-content{padding:8px !important}.nr-dashboard-group md-toolbar{display:none !important;height:0 !important}::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0a0b10}::-webkit-scrollbar-thumb{background:#222;border-radius:3px}</style><div style=\"text-align:center;padding:20px 0 10px\"><div style=\"display:inline-block;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#10b981;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);padding:6px 16px;border-radius:20px;margin-bottom:16px\">\u26a1 Real-Time Monitoring</div><h1 style=\"font-size:26px;font-weight:700;letter-spacing:1px;color:#e0e0e0;margin:0\">Motor Fault Diagnosis Dashboard</h1><p style=\"margin-top:8px;font-size:14px;color:#555;font-weight:400\">Vibration-based condition monitoring for bearings &amp; stators</p></div><div style=\"display:flex;align-items:center;gap:10px;padding:10px 16px 0;border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:-8px;padding-bottom:14px\"><div style=\"width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,#6366f1,#818cf8)\">B</div><div style=\"font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#777\">Bearing Sensors</div></div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "global",
+        "className": "",
+        "x": 830,
+        "y": 40,
+        "wires": [[]]
+    },
+    {
+        "id": "mqtt_in_b1",
+        "type": "mqtt in",
+        "z": "f1",
+        "name": "Bearing 1",
+        "topic": "sensors/bearing1/data",
+        "broker": "mqtt_cfg",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "fn_req_b1"
+            ]
+        ]
+    },
+    {
+        "id": "fn_req_b1",
+        "type": "function",
+        "z": "f1",
+        "name": "Format Req",
+        "func": "let p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nmsg.payload = { window: p.values, fs: p.fs }; return msg;",
+        "x": 300,
+        "y": 140,
+        "wires": [
+            [
+                "http_req_b1"
+            ]
+        ]
+    },
+    {
+        "id": "http_req_b1",
+        "type": "http request",
+        "z": "f1",
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/predict/bearing",
+        "return": "obj",
+        "x": 470,
+        "y": 140,
+        "wires": [
+            [
+                "fn_res_b1"
+            ]
+        ]
+    },
+    {
+        "id": "fn_res_b1",
+        "type": "function",
+        "z": "f1",
+        "name": "Format UI",
+        "func": "var p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nif(!p || !p.prediction){\n  msg.payload = { prediction: \"Waiting...\", confidenceValue: 0, isFault: false, image: \"\" };\n  return msg;\n}\nlet img = \"\";\nif(p.prediction === \"Healthy\") img = \"healthy.png\";\nelse if(p.prediction === \"Outer Ring\") img = \"outer.png\";\nelse if(p.prediction === \"Inner Ring\") img = \"inner.png\";\nmsg.payload = {\n  prediction: p.prediction,\n  confidenceValue: p.confidence[p.prediction] * 100,\n  isFault: p.prediction !== \"Healthy\",\n  image: img\n};\nreturn msg;",
+        "x": 650,
+        "y": 140,
+        "wires": [
+            [
+                "ui_tpl_b1"
+            ]
+        ]
+    },
+    {
+        "id": "ui_tpl_b1",
+        "type": "ui_template",
+        "z": "f1",
+        "group": "ui_group_bearings",
+        "name": "Bearing 1 UI",
+        "order": 1,
+        "width": "8",
+        "height": "9",
+        "format": "<style>\n/* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */\n/* NUKE ALL NODE-RED DASHBOARD CHROME                        */\n/* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */\nhtml, body { background: #0a0b10 !important; }\n\n/* Page background */\n.nr-dashboard-tab,\n.nr-dashboard-tabcontent,\nmd-content,\nmd-content.md-default-theme,\n.nr-dashboard-cardpanel { background: #0a0b10 !important; }\n\n/* Remove the teal toolbar */\nmd-toolbar,\n.nr-dashboard-toolbar,\n.md-toolbar-tools,\nmd-toolbar.md-default-theme,\n.nr-dashboard-tab md-toolbar { display: none !important; height: 0 !important; min-height: 0 !important; max-height: 0 !important; overflow: hidden !important; }\n\n/* Remove group wrappers \u2014 borders, backgrounds, padding */\n.nr-dashboard-group,\n.nr-dashboard-group-tab,\n.nr-dashboard-groupdiv { background: transparent !important; border: none !important; box-shadow: none !important; margin: 0 !important; padding: 0 !important; }\n\n/* Remove card wrappers */\nmd-card,\nmd-card.md-default-theme,\n.nr-dashboard-template md-card { background: transparent !important; box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; }\n\n/* Remove group title bars */\n.nr-dashboard-group md-toolbar,\n.nr-dashboard-group .nr-dashboard-group-title { display: none !important; height: 0 !important; }\n\n/* Strip padding from content areas */\n.nr-dashboard-template,\n.nr-dashboard-template div,\nmd-card md-card-content { padding: 0 !important; margin: 0 !important; }\n\n/* Fix scrollbar */\n::-webkit-scrollbar { width: 6px; }\n::-webkit-scrollbar-track { background: #0a0b10; }\n::-webkit-scrollbar-thumb { background: #222; border-radius: 3px; }\n\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');\n.bcard { display:flex; flex-direction:column; align-items:center; padding:20px 10px 16px; font-family:'Inter',sans-serif; color:#e0e0e0; }\n.blabel { font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#444; margin-bottom:14px; }\n\n.bvis { position:relative; width:160px; height:160px; }\n.b-outer { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle,#2a2c36,#1a1b22); border:9px solid #25262e; box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #3a3b44; display:flex; justify-content:center; align-items:center; }\n.b-cage { position:absolute; width:100%; height:100%; border-radius:50%; animation:bspin 1.2s linear infinite; }\n.b-ball { position:absolute; width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#bbb,#555,#222); top:50%; left:50%; margin:-11px 0 0 -11px; box-shadow:inset -2px -2px 4px rgba(0,0,0,0.6),2px 2px 3px rgba(0,0,0,0.4); }\n.b-ball:nth-child(1){transform:rotate(0deg) translate(55px)} .b-ball:nth-child(2){transform:rotate(45deg) translate(55px)} .b-ball:nth-child(3){transform:rotate(90deg) translate(55px)} .b-ball:nth-child(4){transform:rotate(135deg) translate(55px)} .b-ball:nth-child(5){transform:rotate(180deg) translate(55px)} .b-ball:nth-child(6){transform:rotate(225deg) translate(55px)} .b-ball:nth-child(7){transform:rotate(270deg) translate(55px)} .b-ball:nth-child(8){transform:rotate(315deg) translate(55px)}\n.b-inner { position:absolute; width:66px; height:66px; border-radius:50%; background:radial-gradient(circle,#444,#1a1a1f); border:7px solid #111; z-index:10; box-shadow:0 0 12px rgba(0,0,0,0.9),inset 0 0 6px rgba(0,0,0,0.7),inset 0 0 0 1px #555; display:flex; justify-content:center; align-items:center; animation:bspinfast 0.6s linear infinite; }\n.b-hole { width:30px; height:30px; border-radius:50%; background:#0a0b10; box-shadow:inset 0 3px 8px #000; border:2px solid #222; z-index:11; }\n.b-kw { position:absolute; width:4px; height:4px; border-radius:50%; background:radial-gradient(circle,#666,#222); }\n.b-kw1{transform:translateY(-20px)} .b-kw2{transform:rotate(120deg) translateY(-20px)} .b-kw3{transform:rotate(240deg) translateY(-20px)}\n\n.bv-ok .b-outer { background:radial-gradient(circle,#1e3a2a,#111a14); border-color:#1a2e22; box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #2d5a3e; }\n.bv-ok .b-inner { background:radial-gradient(circle,#2e5a3f,#152a1d); border-color:#0f1f16; box-shadow:0 0 12px rgba(0,0,0,0.9),inset 0 0 6px rgba(0,0,0,0.7),inset 0 0 0 1px #4a8a60; }\n.bv-ok .b-ball { background:radial-gradient(circle at 35% 30%,#fff,#8fd4a8,#2a5a3a,#152a1d); }\n\n.bv-in .b-inner { animation:bspinfast 0.6s linear infinite, bInnerBlink 0.5s infinite alternate; }\n@keyframes bInnerBlink { 0%{border-color:#111;background:radial-gradient(circle,#444,#1a1a1f);} 100%{border-color:#b91c1c;background:radial-gradient(circle,#dc2626,#450a0a);box-shadow:0 0 22px rgba(239,68,68,0.6),inset 0 0 8px rgba(239,68,68,0.4);} }\n\n.bv-out .b-outer { animation:bOuterBlink 0.5s infinite alternate; }\n@keyframes bOuterBlink { 0%{border-color:#25262e;} 100%{border-color:#b91c1c;background:radial-gradient(circle,#991b1b,#450a0a);box-shadow:inset 0 0 22px rgba(127,29,29,0.8),0 8px 20px rgba(239,68,68,0.3),0 0 0 1px #ef4444;} }\n\n.bbadge { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-top:12px; }\n.bbadge-ok { color:#10b981; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); }\n.bbadge-bad { color:#ef4444; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); animation:bbpulse 2s infinite; }\n@keyframes bbpulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.3)} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0)} }\n.bdot { width:6px; height:6px; border-radius:50%; display:inline-block; }\n.bdot-ok { background:#10b981; box-shadow:0 0 6px #10b981; }\n.bdot-bad { background:#ef4444; box-shadow:0 0 6px #ef4444; animation:bdblink 1s infinite; }\n@keyframes bdblink { 0%,100%{opacity:1} 50%{opacity:0.3} }\n@keyframes bspin { to{transform:rotate(360deg)} }\n@keyframes bspinfast { to{transform:rotate(720deg)} }\n</style><div class=\"bcard\" ng-class=\"{'bcard-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'bcard-bad': msg.payload.isFault}\">\n    <div class=\"blabel\">Bearing 1</div>\n    <div ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <div class=\"bvis\" ng-class=\"{'bv-ok': msg.payload.prediction==='Healthy', 'bv-in': msg.payload.prediction==='Inner Ring', 'bv-out': msg.payload.prediction==='Outer Ring'}\">\n            <div class=\"b-outer\">\n                <div class=\"b-cage\"><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div></div>\n                <div class=\"b-inner\"><div class=\"b-hole\"></div><div class=\"b-kw b-kw1\"></div><div class=\"b-kw b-kw2\"></div><div class=\"b-kw b-kw3\"></div></div>\n            </div>\n        </div>\n    </div>\n    <div ng-show=\"!msg.payload.prediction || msg.payload.prediction==='Waiting...'\" style=\"height:160px;display:flex;align-items:center;justify-content:center;\"><i class=\"fa fa-circle-o-notch fa-spin fa-3x\" style=\"color:#222\"></i></div>\n    <div class=\"bbadge\" ng-class=\"{'bbadge-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'bbadge-bad': msg.payload.isFault}\" ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <span class=\"bdot\" ng-class=\"{'bdot-ok': !msg.payload.isFault, 'bdot-bad': msg.payload.isFault}\"></span>\n        {{msg.payload.prediction}}\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 830,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_in_b2",
+        "type": "mqtt in",
+        "z": "f1",
+        "name": "Bearing 2",
+        "topic": "sensors/bearing2/data",
+        "broker": "mqtt_cfg",
+        "x": 130,
+        "y": 240,
+        "wires": [
+            [
+                "fn_req_b2"
+            ]
+        ]
+    },
+    {
+        "id": "fn_req_b2",
+        "type": "function",
+        "z": "f1",
+        "name": "Format Req",
+        "func": "let p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nmsg.payload = { window: p.values, fs: p.fs }; return msg;",
+        "x": 300,
+        "y": 240,
+        "wires": [
+            [
+                "http_req_b2"
+            ]
+        ]
+    },
+    {
+        "id": "http_req_b2",
+        "type": "http request",
+        "z": "f1",
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/predict/bearing",
+        "return": "obj",
+        "x": 470,
+        "y": 240,
+        "wires": [
+            [
+                "fn_res_b2"
+            ]
+        ]
+    },
+    {
+        "id": "fn_res_b2",
+        "type": "function",
+        "z": "f1",
+        "name": "Format UI",
+        "func": "var p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nif(!p || !p.prediction){\n  msg.payload = { prediction: \"Waiting...\", confidenceValue: 0, isFault: false, image: \"\" };\n  return msg;\n}\nlet img = \"\";\nif(p.prediction === \"Healthy\") img = \"healthy.png\";\nelse if(p.prediction === \"Outer Ring\") img = \"outer.png\";\nelse if(p.prediction === \"Inner Ring\") img = \"inner.png\";\nmsg.payload = {\n  prediction: p.prediction,\n  confidenceValue: p.confidence[p.prediction] * 100,\n  isFault: p.prediction !== \"Healthy\",\n  image: img\n};\nreturn msg;",
+        "x": 650,
+        "y": 240,
+        "wires": [
+            [
+                "ui_tpl_b2"
+            ]
+        ]
+    },
+    {
+        "id": "ui_tpl_b2",
+        "type": "ui_template",
+        "z": "f1",
+        "group": "ui_group_bearings",
+        "name": "Bearing 2 UI",
+        "order": 2,
+        "width": "8",
+        "height": "9",
+        "format": "<style>\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');\n.bcard { display:flex; flex-direction:column; align-items:center; padding:20px 10px 16px; font-family:'Inter',sans-serif; color:#e0e0e0; }\n.blabel { font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#444; margin-bottom:14px; }\n\n.bvis { position:relative; width:160px; height:160px; }\n.b-outer { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle,#2a2c36,#1a1b22); border:9px solid #25262e; box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #3a3b44; display:flex; justify-content:center; align-items:center; }\n.b-cage { position:absolute; width:100%; height:100%; border-radius:50%; animation:bspin 1.2s linear infinite; }\n.b-ball { position:absolute; width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#bbb,#555,#222); top:50%; left:50%; margin:-11px 0 0 -11px; box-shadow:inset -2px -2px 4px rgba(0,0,0,0.6),2px 2px 3px rgba(0,0,0,0.4); }\n.b-ball:nth-child(1){transform:rotate(0deg) translate(55px)} .b-ball:nth-child(2){transform:rotate(45deg) translate(55px)} .b-ball:nth-child(3){transform:rotate(90deg) translate(55px)} .b-ball:nth-child(4){transform:rotate(135deg) translate(55px)} .b-ball:nth-child(5){transform:rotate(180deg) translate(55px)} .b-ball:nth-child(6){transform:rotate(225deg) translate(55px)} .b-ball:nth-child(7){transform:rotate(270deg) translate(55px)} .b-ball:nth-child(8){transform:rotate(315deg) translate(55px)}\n.b-inner { position:absolute; width:66px; height:66px; border-radius:50%; background:radial-gradient(circle,#444,#1a1a1f); border:7px solid #111; z-index:10; box-shadow:0 0 12px rgba(0,0,0,0.9),inset 0 0 6px rgba(0,0,0,0.7),inset 0 0 0 1px #555; display:flex; justify-content:center; align-items:center; animation:bspinfast 0.6s linear infinite; }\n.b-hole { width:30px; height:30px; border-radius:50%; background:#0a0b10; box-shadow:inset 0 3px 8px #000; border:2px solid #222; z-index:11; }\n.b-kw { position:absolute; width:4px; height:4px; border-radius:50%; background:radial-gradient(circle,#666,#222); }\n.b-kw1{transform:translateY(-20px)} .b-kw2{transform:rotate(120deg) translateY(-20px)} .b-kw3{transform:rotate(240deg) translateY(-20px)}\n\n.bv-ok .b-outer { background:radial-gradient(circle,#1e3a2a,#111a14); border-color:#1a2e22; box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #2d5a3e; }\n.bv-ok .b-inner { background:radial-gradient(circle,#2e5a3f,#152a1d); border-color:#0f1f16; box-shadow:0 0 12px rgba(0,0,0,0.9),inset 0 0 6px rgba(0,0,0,0.7),inset 0 0 0 1px #4a8a60; }\n.bv-ok .b-ball { background:radial-gradient(circle at 35% 30%,#fff,#8fd4a8,#2a5a3a,#152a1d); }\n\n.bv-in .b-inner { animation:bspinfast 0.6s linear infinite, bInnerBlink 0.5s infinite alternate; }\n@keyframes bInnerBlink { 0%{border-color:#111;background:radial-gradient(circle,#444,#1a1a1f);} 100%{border-color:#b91c1c;background:radial-gradient(circle,#dc2626,#450a0a);box-shadow:0 0 22px rgba(239,68,68,0.6),inset 0 0 8px rgba(239,68,68,0.4);} }\n\n.bv-out .b-outer { animation:bOuterBlink 0.5s infinite alternate; }\n@keyframes bOuterBlink { 0%{border-color:#25262e;} 100%{border-color:#b91c1c;background:radial-gradient(circle,#991b1b,#450a0a);box-shadow:inset 0 0 22px rgba(127,29,29,0.8),0 8px 20px rgba(239,68,68,0.3),0 0 0 1px #ef4444;} }\n\n.bbadge { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-top:12px; }\n.bbadge-ok { color:#10b981; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); }\n.bbadge-bad { color:#ef4444; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); animation:bbpulse 2s infinite; }\n@keyframes bbpulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.3)} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0)} }\n.bdot { width:6px; height:6px; border-radius:50%; display:inline-block; }\n.bdot-ok { background:#10b981; box-shadow:0 0 6px #10b981; }\n.bdot-bad { background:#ef4444; box-shadow:0 0 6px #ef4444; animation:bdblink 1s infinite; }\n@keyframes bdblink { 0%,100%{opacity:1} 50%{opacity:0.3} }\n@keyframes bspin { to{transform:rotate(360deg)} }\n@keyframes bspinfast { to{transform:rotate(720deg)} }\n</style><div class=\"bcard\" ng-class=\"{'bcard-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'bcard-bad': msg.payload.isFault}\">\n    <div class=\"blabel\">Bearing 2</div>\n    <div ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <div class=\"bvis\" ng-class=\"{'bv-ok': msg.payload.prediction==='Healthy', 'bv-in': msg.payload.prediction==='Inner Ring', 'bv-out': msg.payload.prediction==='Outer Ring'}\">\n            <div class=\"b-outer\">\n                <div class=\"b-cage\"><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div></div>\n                <div class=\"b-inner\"><div class=\"b-hole\"></div><div class=\"b-kw b-kw1\"></div><div class=\"b-kw b-kw2\"></div><div class=\"b-kw b-kw3\"></div></div>\n            </div>\n        </div>\n    </div>\n    <div ng-show=\"!msg.payload.prediction || msg.payload.prediction==='Waiting...'\" style=\"height:160px;display:flex;align-items:center;justify-content:center;\"><i class=\"fa fa-circle-o-notch fa-spin fa-3x\" style=\"color:#222\"></i></div>\n    <div class=\"bbadge\" ng-class=\"{'bbadge-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'bbadge-bad': msg.payload.isFault}\" ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <span class=\"bdot\" ng-class=\"{'bdot-ok': !msg.payload.isFault, 'bdot-bad': msg.payload.isFault}\"></span>\n        {{msg.payload.prediction}}\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 830,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_in_b3",
+        "type": "mqtt in",
+        "z": "f1",
+        "name": "Bearing 3",
+        "topic": "sensors/bearing3/data",
+        "broker": "mqtt_cfg",
+        "x": 130,
+        "y": 340,
+        "wires": [
+            [
+                "fn_req_b3"
+            ]
+        ]
+    },
+    {
+        "id": "fn_req_b3",
+        "type": "function",
+        "z": "f1",
+        "name": "Format Req",
+        "func": "let p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nmsg.payload = { window: p.values, fs: p.fs }; return msg;",
+        "x": 300,
+        "y": 340,
+        "wires": [
+            [
+                "http_req_b3"
+            ]
+        ]
+    },
+    {
+        "id": "http_req_b3",
+        "type": "http request",
+        "z": "f1",
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/predict/bearing",
+        "return": "obj",
+        "x": 470,
+        "y": 340,
+        "wires": [
+            [
+                "fn_res_b3"
+            ]
+        ]
+    },
+    {
+        "id": "fn_res_b3",
+        "type": "function",
+        "z": "f1",
+        "name": "Format UI",
+        "func": "var p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nif(!p || !p.prediction){\n  msg.payload = { prediction: \"Waiting...\", confidenceValue: 0, isFault: false, image: \"\" };\n  return msg;\n}\nlet img = \"\";\nif(p.prediction === \"Healthy\") img = \"healthy.png\";\nelse if(p.prediction === \"Outer Ring\") img = \"outer.png\";\nelse if(p.prediction === \"Inner Ring\") img = \"inner.png\";\nmsg.payload = {\n  prediction: p.prediction,\n  confidenceValue: p.confidence[p.prediction] * 100,\n  isFault: p.prediction !== \"Healthy\",\n  image: img\n};\nreturn msg;",
+        "x": 650,
+        "y": 340,
+        "wires": [
+            [
+                "ui_tpl_b3"
+            ]
+        ]
+    },
+    {
+        "id": "ui_tpl_b3",
+        "type": "ui_template",
+        "z": "f1",
+        "group": "ui_group_bearings",
+        "name": "Bearing 3 UI",
+        "order": 3,
+        "width": "8",
+        "height": "9",
+        "format": "<style>\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');\n.bcard { display:flex; flex-direction:column; align-items:center; padding:20px 10px 16px; font-family:'Inter',sans-serif; color:#e0e0e0; }\n.blabel { font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#444; margin-bottom:14px; }\n\n.bvis { position:relative; width:160px; height:160px; }\n.b-outer { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle,#2a2c36,#1a1b22); border:9px solid #25262e; box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #3a3b44; display:flex; justify-content:center; align-items:center; }\n.b-cage { position:absolute; width:100%; height:100%; border-radius:50%; animation:bspin 1.2s linear infinite; }\n.b-ball { position:absolute; width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#bbb,#555,#222); top:50%; left:50%; margin:-11px 0 0 -11px; box-shadow:inset -2px -2px 4px rgba(0,0,0,0.6),2px 2px 3px rgba(0,0,0,0.4); }\n.b-ball:nth-child(1){transform:rotate(0deg) translate(55px)} .b-ball:nth-child(2){transform:rotate(45deg) translate(55px)} .b-ball:nth-child(3){transform:rotate(90deg) translate(55px)} .b-ball:nth-child(4){transform:rotate(135deg) translate(55px)} .b-ball:nth-child(5){transform:rotate(180deg) translate(55px)} .b-ball:nth-child(6){transform:rotate(225deg) translate(55px)} .b-ball:nth-child(7){transform:rotate(270deg) translate(55px)} .b-ball:nth-child(8){transform:rotate(315deg) translate(55px)}\n.b-inner { position:absolute; width:66px; height:66px; border-radius:50%; background:radial-gradient(circle,#444,#1a1a1f); border:7px solid #111; z-index:10; box-shadow:0 0 12px rgba(0,0,0,0.9),inset 0 0 6px rgba(0,0,0,0.7),inset 0 0 0 1px #555; display:flex; justify-content:center; align-items:center; animation:bspinfast 0.6s linear infinite; }\n.b-hole { width:30px; height:30px; border-radius:50%; background:#0a0b10; box-shadow:inset 0 3px 8px #000; border:2px solid #222; z-index:11; }\n.b-kw { position:absolute; width:4px; height:4px; border-radius:50%; background:radial-gradient(circle,#666,#222); }\n.b-kw1{transform:translateY(-20px)} .b-kw2{transform:rotate(120deg) translateY(-20px)} .b-kw3{transform:rotate(240deg) translateY(-20px)}\n\n.bv-ok .b-outer { background:radial-gradient(circle,#1e3a2a,#111a14); border-color:#1a2e22; box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #2d5a3e; }\n.bv-ok .b-inner { background:radial-gradient(circle,#2e5a3f,#152a1d); border-color:#0f1f16; box-shadow:0 0 12px rgba(0,0,0,0.9),inset 0 0 6px rgba(0,0,0,0.7),inset 0 0 0 1px #4a8a60; }\n.bv-ok .b-ball { background:radial-gradient(circle at 35% 30%,#fff,#8fd4a8,#2a5a3a,#152a1d); }\n\n.bv-in .b-inner { animation:bspinfast 0.6s linear infinite, bInnerBlink 0.5s infinite alternate; }\n@keyframes bInnerBlink { 0%{border-color:#111;background:radial-gradient(circle,#444,#1a1a1f);} 100%{border-color:#b91c1c;background:radial-gradient(circle,#dc2626,#450a0a);box-shadow:0 0 22px rgba(239,68,68,0.6),inset 0 0 8px rgba(239,68,68,0.4);} }\n\n.bv-out .b-outer { animation:bOuterBlink 0.5s infinite alternate; }\n@keyframes bOuterBlink { 0%{border-color:#25262e;} 100%{border-color:#b91c1c;background:radial-gradient(circle,#991b1b,#450a0a);box-shadow:inset 0 0 22px rgba(127,29,29,0.8),0 8px 20px rgba(239,68,68,0.3),0 0 0 1px #ef4444;} }\n\n.bbadge { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-top:12px; }\n.bbadge-ok { color:#10b981; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); }\n.bbadge-bad { color:#ef4444; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); animation:bbpulse 2s infinite; }\n@keyframes bbpulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.3)} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0)} }\n.bdot { width:6px; height:6px; border-radius:50%; display:inline-block; }\n.bdot-ok { background:#10b981; box-shadow:0 0 6px #10b981; }\n.bdot-bad { background:#ef4444; box-shadow:0 0 6px #ef4444; animation:bdblink 1s infinite; }\n@keyframes bdblink { 0%,100%{opacity:1} 50%{opacity:0.3} }\n@keyframes bspin { to{transform:rotate(360deg)} }\n@keyframes bspinfast { to{transform:rotate(720deg)} }\n</style><div class=\"bcard\" ng-class=\"{'bcard-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'bcard-bad': msg.payload.isFault}\">\n    <div class=\"blabel\">Bearing 3</div>\n    <div ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <div class=\"bvis\" ng-class=\"{'bv-ok': msg.payload.prediction==='Healthy', 'bv-in': msg.payload.prediction==='Inner Ring', 'bv-out': msg.payload.prediction==='Outer Ring'}\">\n            <div class=\"b-outer\">\n                <div class=\"b-cage\"><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div><div class=\"b-ball\"></div></div>\n                <div class=\"b-inner\"><div class=\"b-hole\"></div><div class=\"b-kw b-kw1\"></div><div class=\"b-kw b-kw2\"></div><div class=\"b-kw b-kw3\"></div></div>\n            </div>\n        </div>\n    </div>\n    <div ng-show=\"!msg.payload.prediction || msg.payload.prediction==='Waiting...'\" style=\"height:160px;display:flex;align-items:center;justify-content:center;\"><i class=\"fa fa-circle-o-notch fa-spin fa-3x\" style=\"color:#222\"></i></div>\n    <div class=\"bbadge\" ng-class=\"{'bbadge-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'bbadge-bad': msg.payload.isFault}\" ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <span class=\"bdot\" ng-class=\"{'bdot-ok': !msg.payload.isFault, 'bdot-bad': msg.payload.isFault}\"></span>\n        {{msg.payload.prediction}}\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 830,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_tpl_stator_header",
+        "type": "ui_template",
+        "z": "f1",
+        "group": "ui_group_stators",
+        "name": "Stator Section Header",
+        "order": 0,
+        "width": "24",
+        "height": "2",
+        "format": "<div style=\"display:flex;align-items:center;gap:10px;padding:6px 16px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:14px\"><div style=\"width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,#f59e0b,#fbbf24)\">S</div><div style=\"font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#777;font-family:Inter,sans-serif\">Stator Sensors</div></div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 830,
+        "y": 400,
+        "wires": [[]]
+    },
+    {
+        "id": "mqtt_in_s1",
+        "type": "mqtt in",
+        "z": "f1",
+        "name": "Stator 1",
+        "topic": "sensors/stator1/data",
+        "broker": "mqtt_cfg",
+        "x": 130,
+        "y": 440,
+        "wires": [
+            [
+                "fn_req_s1"
+            ]
+        ]
+    },
+    {
+        "id": "fn_req_s1",
+        "type": "function",
+        "z": "f1",
+        "name": "Format Req",
+        "func": "let p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nmsg.payload = { window: p.values, fs: p.fs }; return msg;",
+        "x": 300,
+        "y": 440,
+        "wires": [
+            [
+                "http_req_s1"
+            ]
+        ]
+    },
+    {
+        "id": "http_req_s1",
+        "type": "http request",
+        "z": "f1",
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/predict/stator",
+        "return": "obj",
+        "x": 470,
+        "y": 440,
+        "wires": [
+            [
+                "fn_res_s1"
+            ]
+        ]
+    },
+    {
+        "id": "fn_res_s1",
+        "type": "function",
+        "z": "f1",
+        "name": "Format UI",
+        "func": "var p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nif(!p || !p.prediction){\n  msg.payload = { prediction: \"Waiting...\", confidenceValue: 0, isFault: false, image: \"\" };\n  return msg;\n}\nlet img = \"\";\nif(p.prediction === \"Healthy\") img = \"healthy_s.png\";\nelse if(p.prediction === \"Intercoil\") img = \"intercoil.png\";\nelse if(p.prediction === \"Interturn\") img = \"interturn.png\";\nmsg.payload = {\n  prediction: p.prediction,\n  confidenceValue: p.confidence[p.prediction] * 100,\n  isFault: p.prediction !== \"Healthy\",\n  image: img\n};\nreturn msg;",
+        "x": 650,
+        "y": 440,
+        "wires": [
+            [
+                "ui_tpl_s1"
+            ]
+        ]
+    },
+    {
+        "id": "ui_tpl_s1",
+        "type": "ui_template",
+        "z": "f1",
+        "group": "ui_group_stators",
+        "name": "Stator 1 UI",
+        "order": 1,
+        "width": "8",
+        "height": "9",
+        "format": "<style>\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');\n.scard { display:flex; flex-direction:column; align-items:center; padding:20px 10px 16px; font-family:'Inter',sans-serif; color:#e0e0e0; }\n.slabel { font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#444; margin-bottom:14px; }\n\n.svis { position:relative; width:160px; height:160px; }\n.s-housing { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle,#252730,#16171d); border:9px solid #1f2028; box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #3a3b44; display:flex; justify-content:center; align-items:center; }\n.s-coil { position:absolute; width:20px; height:32px; border-radius:5px; background:linear-gradient(180deg,#c98530,#8b5a1f); border:1.5px solid rgba(80,40,0,0.6); box-shadow:inset 0 0 6px rgba(255,180,80,0.3); top:5px; left:50%; margin-left:-10px; transform-origin:10px 75px; z-index:5; }\n.s-coil::after { content:''; position:absolute; inset:2px; border-radius:3px; background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.12) 3px,rgba(0,0,0,0.12) 4px); }\n.s-coil:nth-child(1){transform:rotate(0deg)} .s-coil:nth-child(2){transform:rotate(60deg)} .s-coil:nth-child(3){transform:rotate(120deg)} .s-coil:nth-child(4){transform:rotate(180deg)} .s-coil:nth-child(5){transform:rotate(240deg)} .s-coil:nth-child(6){transform:rotate(300deg)}\n\n.s-rotor { position:absolute; width:82px; height:82px; border-radius:50%; background:radial-gradient(circle,#444,#1a1a1f); border:5px solid #111; z-index:10; box-shadow:0 0 12px rgba(0,0,0,0.9),inset 0 0 6px rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; animation:sspin 0.6s linear infinite; }\n.s-bar { position:absolute; width:6px; height:12px; background:#111; border-radius:0 0 3px 3px; top:2px; left:50%; margin-left:-3px; transform-origin:3px 39px; }\n.s-bar:nth-child(1){transform:rotate(0deg)} .s-bar:nth-child(2){transform:rotate(45deg)} .s-bar:nth-child(3){transform:rotate(90deg)} .s-bar:nth-child(4){transform:rotate(135deg)} .s-bar:nth-child(5){transform:rotate(180deg)} .s-bar:nth-child(6){transform:rotate(225deg)} .s-bar:nth-child(7){transform:rotate(270deg)} .s-bar:nth-child(8){transform:rotate(315deg)}\n.s-center { width:26px; height:26px; border-radius:50%; background:#0a0b10; box-shadow:inset 0 3px 8px #000; border:2px solid #222; z-index:11; }\n\n.sv-ok .s-housing { border-color:#1a2e22; background:radial-gradient(circle,#1e3a2a,#111a14); box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #2d5a3e; }\n.sv-ok .s-coil { background:linear-gradient(180deg,#34d399,#059669); border-color:rgba(5,150,105,0.5); box-shadow:inset 0 0 8px rgba(110,231,183,0.3); }\n.sv-ok .s-rotor { background:radial-gradient(circle,#2e5a3f,#152a1d); border-color:#0f1f16; }\n\n.sv-ic .s-coil:nth-child(1), .sv-ic .s-coil:nth-child(4) { animation:scoilFault 0.4s infinite alternate; }\n.sv-it .s-coil:nth-child(2) { animation:scoilFault 0.2s infinite alternate; }\n@keyframes scoilFault { 0%{background:linear-gradient(180deg,#c98530,#8b5a1f)} 100%{background:linear-gradient(180deg,#ef4444,#991b1b);box-shadow:0 0 16px rgba(239,68,68,0.7);border-color:rgba(153,27,27,0.8)} }\n\n.sbadge { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-top:12px; }\n.sbadge-ok { color:#10b981; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); }\n.sbadge-bad { color:#ef4444; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); animation:sbpulse 2s infinite; }\n@keyframes sbpulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.3)} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0)} }\n.sdot { width:6px; height:6px; border-radius:50%; display:inline-block; }\n.sdot-ok { background:#10b981; box-shadow:0 0 6px #10b981; }\n.sdot-bad { background:#ef4444; box-shadow:0 0 6px #ef4444; animation:sdblink 1s infinite; }\n@keyframes sdblink { 0%,100%{opacity:1} 50%{opacity:0.3} }\n@keyframes sspin { to{transform:rotate(360deg)} }\n</style><div class=\"scard\" ng-class=\"{'scard-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'scard-bad': msg.payload.isFault}\">\n    <div class=\"slabel\">Stator 1</div>\n    <div ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <div class=\"svis\" ng-class=\"{'sv-ok': msg.payload.prediction==='Healthy', 'sv-ic': msg.payload.prediction==='Intercoil', 'sv-it': msg.payload.prediction==='Interturn'}\">\n            <div class=\"s-housing\">\n                <div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div>\n                <div class=\"s-rotor\"><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-center\"></div></div>\n            </div>\n        </div>\n    </div>\n    <div ng-show=\"!msg.payload.prediction || msg.payload.prediction==='Waiting...'\" style=\"height:160px;display:flex;align-items:center;justify-content:center;\"><i class=\"fa fa-circle-o-notch fa-spin fa-3x\" style=\"color:#222\"></i></div>\n    <div class=\"sbadge\" ng-class=\"{'sbadge-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'sbadge-bad': msg.payload.isFault}\" ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <span class=\"sdot\" ng-class=\"{'sdot-ok': !msg.payload.isFault, 'sdot-bad': msg.payload.isFault}\"></span>\n        {{msg.payload.prediction}}\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 830,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_in_s2",
+        "type": "mqtt in",
+        "z": "f1",
+        "name": "Stator 2",
+        "topic": "sensors/stator2/data",
+        "broker": "mqtt_cfg",
+        "x": 130,
+        "y": 540,
+        "wires": [
+            [
+                "fn_req_s2"
+            ]
+        ]
+    },
+    {
+        "id": "fn_req_s2",
+        "type": "function",
+        "z": "f1",
+        "name": "Format Req",
+        "func": "let p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nmsg.payload = { window: p.values, fs: p.fs }; return msg;",
+        "x": 300,
+        "y": 540,
+        "wires": [
+            [
+                "http_req_s2"
+            ]
+        ]
+    },
+    {
+        "id": "http_req_s2",
+        "type": "http request",
+        "z": "f1",
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/predict/stator",
+        "return": "obj",
+        "x": 470,
+        "y": 540,
+        "wires": [
+            [
+                "fn_res_s2"
+            ]
+        ]
+    },
+    {
+        "id": "fn_res_s2",
+        "type": "function",
+        "z": "f1",
+        "name": "Format UI",
+        "func": "var p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nif(!p || !p.prediction){\n  msg.payload = { prediction: \"Waiting...\", confidenceValue: 0, isFault: false, image: \"\" };\n  return msg;\n}\nlet img = \"\";\nif(p.prediction === \"Healthy\") img = \"healthy_s.png\";\nelse if(p.prediction === \"Intercoil\") img = \"intercoil.png\";\nelse if(p.prediction === \"Interturn\") img = \"interturn.png\";\nmsg.payload = {\n  prediction: p.prediction,\n  confidenceValue: p.confidence[p.prediction] * 100,\n  isFault: p.prediction !== \"Healthy\",\n  image: img\n};\nreturn msg;",
+        "x": 650,
+        "y": 540,
+        "wires": [
+            [
+                "ui_tpl_s2"
+            ]
+        ]
+    },
+    {
+        "id": "ui_tpl_s2",
+        "type": "ui_template",
+        "z": "f1",
+        "group": "ui_group_stators",
+        "name": "Stator 2 UI",
+        "order": 2,
+        "width": "8",
+        "height": "9",
+        "format": "<style>\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');\n.scard { display:flex; flex-direction:column; align-items:center; padding:20px 10px 16px; font-family:'Inter',sans-serif; color:#e0e0e0; }\n.slabel { font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#444; margin-bottom:14px; }\n\n.svis { position:relative; width:160px; height:160px; }\n.s-housing { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle,#252730,#16171d); border:9px solid #1f2028; box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #3a3b44; display:flex; justify-content:center; align-items:center; }\n.s-coil { position:absolute; width:20px; height:32px; border-radius:5px; background:linear-gradient(180deg,#c98530,#8b5a1f); border:1.5px solid rgba(80,40,0,0.6); box-shadow:inset 0 0 6px rgba(255,180,80,0.3); top:5px; left:50%; margin-left:-10px; transform-origin:10px 75px; z-index:5; }\n.s-coil::after { content:''; position:absolute; inset:2px; border-radius:3px; background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.12) 3px,rgba(0,0,0,0.12) 4px); }\n.s-coil:nth-child(1){transform:rotate(0deg)} .s-coil:nth-child(2){transform:rotate(60deg)} .s-coil:nth-child(3){transform:rotate(120deg)} .s-coil:nth-child(4){transform:rotate(180deg)} .s-coil:nth-child(5){transform:rotate(240deg)} .s-coil:nth-child(6){transform:rotate(300deg)}\n\n.s-rotor { position:absolute; width:82px; height:82px; border-radius:50%; background:radial-gradient(circle,#444,#1a1a1f); border:5px solid #111; z-index:10; box-shadow:0 0 12px rgba(0,0,0,0.9),inset 0 0 6px rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; animation:sspin 0.6s linear infinite; }\n.s-bar { position:absolute; width:6px; height:12px; background:#111; border-radius:0 0 3px 3px; top:2px; left:50%; margin-left:-3px; transform-origin:3px 39px; }\n.s-bar:nth-child(1){transform:rotate(0deg)} .s-bar:nth-child(2){transform:rotate(45deg)} .s-bar:nth-child(3){transform:rotate(90deg)} .s-bar:nth-child(4){transform:rotate(135deg)} .s-bar:nth-child(5){transform:rotate(180deg)} .s-bar:nth-child(6){transform:rotate(225deg)} .s-bar:nth-child(7){transform:rotate(270deg)} .s-bar:nth-child(8){transform:rotate(315deg)}\n.s-center { width:26px; height:26px; border-radius:50%; background:#0a0b10; box-shadow:inset 0 3px 8px #000; border:2px solid #222; z-index:11; }\n\n.sv-ok .s-housing { border-color:#1a2e22; background:radial-gradient(circle,#1e3a2a,#111a14); box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #2d5a3e; }\n.sv-ok .s-coil { background:linear-gradient(180deg,#34d399,#059669); border-color:rgba(5,150,105,0.5); box-shadow:inset 0 0 8px rgba(110,231,183,0.3); }\n.sv-ok .s-rotor { background:radial-gradient(circle,#2e5a3f,#152a1d); border-color:#0f1f16; }\n\n.sv-ic .s-coil:nth-child(1), .sv-ic .s-coil:nth-child(4) { animation:scoilFault 0.4s infinite alternate; }\n.sv-it .s-coil:nth-child(2) { animation:scoilFault 0.2s infinite alternate; }\n@keyframes scoilFault { 0%{background:linear-gradient(180deg,#c98530,#8b5a1f)} 100%{background:linear-gradient(180deg,#ef4444,#991b1b);box-shadow:0 0 16px rgba(239,68,68,0.7);border-color:rgba(153,27,27,0.8)} }\n\n.sbadge { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-top:12px; }\n.sbadge-ok { color:#10b981; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); }\n.sbadge-bad { color:#ef4444; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); animation:sbpulse 2s infinite; }\n@keyframes sbpulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.3)} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0)} }\n.sdot { width:6px; height:6px; border-radius:50%; display:inline-block; }\n.sdot-ok { background:#10b981; box-shadow:0 0 6px #10b981; }\n.sdot-bad { background:#ef4444; box-shadow:0 0 6px #ef4444; animation:sdblink 1s infinite; }\n@keyframes sdblink { 0%,100%{opacity:1} 50%{opacity:0.3} }\n@keyframes sspin { to{transform:rotate(360deg)} }\n</style><div class=\"scard\" ng-class=\"{'scard-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'scard-bad': msg.payload.isFault}\">\n    <div class=\"slabel\">Stator 2</div>\n    <div ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <div class=\"svis\" ng-class=\"{'sv-ok': msg.payload.prediction==='Healthy', 'sv-ic': msg.payload.prediction==='Intercoil', 'sv-it': msg.payload.prediction==='Interturn'}\">\n            <div class=\"s-housing\">\n                <div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div>\n                <div class=\"s-rotor\"><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-center\"></div></div>\n            </div>\n        </div>\n    </div>\n    <div ng-show=\"!msg.payload.prediction || msg.payload.prediction==='Waiting...'\" style=\"height:160px;display:flex;align-items:center;justify-content:center;\"><i class=\"fa fa-circle-o-notch fa-spin fa-3x\" style=\"color:#222\"></i></div>\n    <div class=\"sbadge\" ng-class=\"{'sbadge-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'sbadge-bad': msg.payload.isFault}\" ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <span class=\"sdot\" ng-class=\"{'sdot-ok': !msg.payload.isFault, 'sdot-bad': msg.payload.isFault}\"></span>\n        {{msg.payload.prediction}}\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 830,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_in_s3",
+        "type": "mqtt in",
+        "z": "f1",
+        "name": "Stator 3",
+        "topic": "sensors/stator3/data",
+        "broker": "mqtt_cfg",
+        "x": 130,
+        "y": 640,
+        "wires": [
+            [
+                "fn_req_s3"
+            ]
+        ]
+    },
+    {
+        "id": "fn_req_s3",
+        "type": "function",
+        "z": "f1",
+        "name": "Format Req",
+        "func": "let p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nmsg.payload = { window: p.values, fs: p.fs }; return msg;",
+        "x": 300,
+        "y": 640,
+        "wires": [
+            [
+                "http_req_s3"
+            ]
+        ]
+    },
+    {
+        "id": "http_req_s3",
+        "type": "http request",
+        "z": "f1",
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/predict/stator",
+        "return": "obj",
+        "x": 470,
+        "y": 640,
+        "wires": [
+            [
+                "fn_res_s3"
+            ]
+        ]
+    },
+    {
+        "id": "fn_res_s3",
+        "type": "function",
+        "z": "f1",
+        "name": "Format UI",
+        "func": "var p = msg.payload;\nif(typeof p==='string'){try{p=JSON.parse(p);}catch(e){}}\nif(!p || !p.prediction){\n  msg.payload = { prediction: \"Waiting...\", confidenceValue: 0, isFault: false, image: \"\" };\n  return msg;\n}\nlet img = \"\";\nif(p.prediction === \"Healthy\") img = \"healthy_s.png\";\nelse if(p.prediction === \"Intercoil\") img = \"intercoil.png\";\nelse if(p.prediction === \"Interturn\") img = \"interturn.png\";\nmsg.payload = {\n  prediction: p.prediction,\n  confidenceValue: p.confidence[p.prediction] * 100,\n  isFault: p.prediction !== \"Healthy\",\n  image: img\n};\nreturn msg;",
+        "x": 650,
+        "y": 640,
+        "wires": [
+            [
+                "ui_tpl_s3"
+            ]
+        ]
+    },
+    {
+        "id": "ui_tpl_s3",
+        "type": "ui_template",
+        "z": "f1",
+        "group": "ui_group_stators",
+        "name": "Stator 3 UI",
+        "order": 3,
+        "width": "8",
+        "height": "9",
+        "format": "<style>\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');\n.scard { display:flex; flex-direction:column; align-items:center; padding:20px 10px 16px; font-family:'Inter',sans-serif; color:#e0e0e0; }\n.slabel { font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#444; margin-bottom:14px; }\n\n.svis { position:relative; width:160px; height:160px; }\n.s-housing { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle,#252730,#16171d); border:9px solid #1f2028; box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #3a3b44; display:flex; justify-content:center; align-items:center; }\n.s-coil { position:absolute; width:20px; height:32px; border-radius:5px; background:linear-gradient(180deg,#c98530,#8b5a1f); border:1.5px solid rgba(80,40,0,0.6); box-shadow:inset 0 0 6px rgba(255,180,80,0.3); top:5px; left:50%; margin-left:-10px; transform-origin:10px 75px; z-index:5; }\n.s-coil::after { content:''; position:absolute; inset:2px; border-radius:3px; background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.12) 3px,rgba(0,0,0,0.12) 4px); }\n.s-coil:nth-child(1){transform:rotate(0deg)} .s-coil:nth-child(2){transform:rotate(60deg)} .s-coil:nth-child(3){transform:rotate(120deg)} .s-coil:nth-child(4){transform:rotate(180deg)} .s-coil:nth-child(5){transform:rotate(240deg)} .s-coil:nth-child(6){transform:rotate(300deg)}\n\n.s-rotor { position:absolute; width:82px; height:82px; border-radius:50%; background:radial-gradient(circle,#444,#1a1a1f); border:5px solid #111; z-index:10; box-shadow:0 0 12px rgba(0,0,0,0.9),inset 0 0 6px rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; animation:sspin 0.6s linear infinite; }\n.s-bar { position:absolute; width:6px; height:12px; background:#111; border-radius:0 0 3px 3px; top:2px; left:50%; margin-left:-3px; transform-origin:3px 39px; }\n.s-bar:nth-child(1){transform:rotate(0deg)} .s-bar:nth-child(2){transform:rotate(45deg)} .s-bar:nth-child(3){transform:rotate(90deg)} .s-bar:nth-child(4){transform:rotate(135deg)} .s-bar:nth-child(5){transform:rotate(180deg)} .s-bar:nth-child(6){transform:rotate(225deg)} .s-bar:nth-child(7){transform:rotate(270deg)} .s-bar:nth-child(8){transform:rotate(315deg)}\n.s-center { width:26px; height:26px; border-radius:50%; background:#0a0b10; box-shadow:inset 0 3px 8px #000; border:2px solid #222; z-index:11; }\n\n.sv-ok .s-housing { border-color:#1a2e22; background:radial-gradient(circle,#1e3a2a,#111a14); box-shadow:inset 0 0 18px rgba(0,0,0,0.8),0 6px 16px rgba(0,0,0,0.6),0 0 0 1px #2d5a3e; }\n.sv-ok .s-coil { background:linear-gradient(180deg,#34d399,#059669); border-color:rgba(5,150,105,0.5); box-shadow:inset 0 0 8px rgba(110,231,183,0.3); }\n.sv-ok .s-rotor { background:radial-gradient(circle,#2e5a3f,#152a1d); border-color:#0f1f16; }\n\n.sv-ic .s-coil:nth-child(1), .sv-ic .s-coil:nth-child(4) { animation:scoilFault 0.4s infinite alternate; }\n.sv-it .s-coil:nth-child(2) { animation:scoilFault 0.2s infinite alternate; }\n@keyframes scoilFault { 0%{background:linear-gradient(180deg,#c98530,#8b5a1f)} 100%{background:linear-gradient(180deg,#ef4444,#991b1b);box-shadow:0 0 16px rgba(239,68,68,0.7);border-color:rgba(153,27,27,0.8)} }\n\n.sbadge { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-top:12px; }\n.sbadge-ok { color:#10b981; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); }\n.sbadge-bad { color:#ef4444; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); animation:sbpulse 2s infinite; }\n@keyframes sbpulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.3)} 50%{box-shadow:0 0 0 8px rgba(239,68,68,0)} }\n.sdot { width:6px; height:6px; border-radius:50%; display:inline-block; }\n.sdot-ok { background:#10b981; box-shadow:0 0 6px #10b981; }\n.sdot-bad { background:#ef4444; box-shadow:0 0 6px #ef4444; animation:sdblink 1s infinite; }\n@keyframes sdblink { 0%,100%{opacity:1} 50%{opacity:0.3} }\n@keyframes sspin { to{transform:rotate(360deg)} }\n</style><div class=\"scard\" ng-class=\"{'scard-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'scard-bad': msg.payload.isFault}\">\n    <div class=\"slabel\">Stator 3</div>\n    <div ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <div class=\"svis\" ng-class=\"{'sv-ok': msg.payload.prediction==='Healthy', 'sv-ic': msg.payload.prediction==='Intercoil', 'sv-it': msg.payload.prediction==='Interturn'}\">\n            <div class=\"s-housing\">\n                <div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div><div class=\"s-coil\"></div>\n                <div class=\"s-rotor\"><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-bar\"></div><div class=\"s-center\"></div></div>\n            </div>\n        </div>\n    </div>\n    <div ng-show=\"!msg.payload.prediction || msg.payload.prediction==='Waiting...'\" style=\"height:160px;display:flex;align-items:center;justify-content:center;\"><i class=\"fa fa-circle-o-notch fa-spin fa-3x\" style=\"color:#222\"></i></div>\n    <div class=\"sbadge\" ng-class=\"{'sbadge-ok': !msg.payload.isFault && msg.payload.prediction !== 'Waiting...', 'sbadge-bad': msg.payload.isFault}\" ng-show=\"msg.payload.prediction && msg.payload.prediction !== 'Waiting...'\">\n        <span class=\"sdot\" ng-class=\"{'sdot-ok': !msg.payload.isFault, 'sdot-bad': msg.payload.isFault}\"></span>\n        {{msg.payload.prediction}}\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 830,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    }
+]
